@@ -39,7 +39,7 @@
 			"output": 9
 		},
 		"gpt-5-mini": {
-			"cacheRead": 0.03,
+			"cacheRead": 0.025,
 			"input": 0.25,
 			"output": 2
 		},
