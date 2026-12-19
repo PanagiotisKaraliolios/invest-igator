@@ -32,6 +32,7 @@ export type AccountMinAggregateOutputType = {
   refreshToken: string | null
   accessToken: string | null
   accessTokenExpiresAt: Date | null
+  refreshTokenExpiresAt: Date | null
   idToken: string | null
   scope: string | null
   password: string | null
@@ -47,6 +48,7 @@ export type AccountMaxAggregateOutputType = {
   refreshToken: string | null
   accessToken: string | null
   accessTokenExpiresAt: Date | null
+  refreshTokenExpiresAt: Date | null
   idToken: string | null
   scope: string | null
   password: string | null
@@ -62,6 +64,7 @@ export type AccountCountAggregateOutputType = {
   refreshToken: number
   accessToken: number
   accessTokenExpiresAt: number
+  refreshTokenExpiresAt: number
   idToken: number
   scope: number
   password: number
@@ -79,6 +82,7 @@ export type AccountMinAggregateInputType = {
   refreshToken?: true
   accessToken?: true
   accessTokenExpiresAt?: true
+  refreshTokenExpiresAt?: true
   idToken?: true
   scope?: true
   password?: true
@@ -94,6 +98,7 @@ export type AccountMaxAggregateInputType = {
   refreshToken?: true
   accessToken?: true
   accessTokenExpiresAt?: true
+  refreshTokenExpiresAt?: true
   idToken?: true
   scope?: true
   password?: true
@@ -109,6 +114,7 @@ export type AccountCountAggregateInputType = {
   refreshToken?: true
   accessToken?: true
   accessTokenExpiresAt?: true
+  refreshTokenExpiresAt?: true
   idToken?: true
   scope?: true
   password?: true
@@ -197,6 +203,7 @@ export type AccountGroupByOutputType = {
   refreshToken: string | null
   accessToken: string | null
   accessTokenExpiresAt: Date | null
+  refreshTokenExpiresAt: Date | null
   idToken: string | null
   scope: string | null
   password: string | null
@@ -233,6 +240,7 @@ export type AccountWhereInput = {
   refreshToken?: Prisma.StringNullableFilter<"Account"> | string | null
   accessToken?: Prisma.StringNullableFilter<"Account"> | string | null
   accessTokenExpiresAt?: Prisma.DateTimeNullableFilter<"Account"> | Date | string | null
+  refreshTokenExpiresAt?: Prisma.DateTimeNullableFilter<"Account"> | Date | string | null
   idToken?: Prisma.StringNullableFilter<"Account"> | string | null
   scope?: Prisma.StringNullableFilter<"Account"> | string | null
   password?: Prisma.StringNullableFilter<"Account"> | string | null
@@ -249,6 +257,7 @@ export type AccountOrderByWithRelationInput = {
   refreshToken?: Prisma.SortOrderInput | Prisma.SortOrder
   accessToken?: Prisma.SortOrderInput | Prisma.SortOrder
   accessTokenExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  refreshTokenExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   idToken?: Prisma.SortOrderInput | Prisma.SortOrder
   scope?: Prisma.SortOrderInput | Prisma.SortOrder
   password?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -269,6 +278,7 @@ export type AccountWhereUniqueInput = Prisma.AtLeast<{
   refreshToken?: Prisma.StringNullableFilter<"Account"> | string | null
   accessToken?: Prisma.StringNullableFilter<"Account"> | string | null
   accessTokenExpiresAt?: Prisma.DateTimeNullableFilter<"Account"> | Date | string | null
+  refreshTokenExpiresAt?: Prisma.DateTimeNullableFilter<"Account"> | Date | string | null
   idToken?: Prisma.StringNullableFilter<"Account"> | string | null
   scope?: Prisma.StringNullableFilter<"Account"> | string | null
   password?: Prisma.StringNullableFilter<"Account"> | string | null
@@ -285,6 +295,7 @@ export type AccountOrderByWithAggregationInput = {
   refreshToken?: Prisma.SortOrderInput | Prisma.SortOrder
   accessToken?: Prisma.SortOrderInput | Prisma.SortOrder
   accessTokenExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  refreshTokenExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   idToken?: Prisma.SortOrderInput | Prisma.SortOrder
   scope?: Prisma.SortOrderInput | Prisma.SortOrder
   password?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -306,6 +317,7 @@ export type AccountScalarWhereWithAggregatesInput = {
   refreshToken?: Prisma.StringNullableWithAggregatesFilter<"Account"> | string | null
   accessToken?: Prisma.StringNullableWithAggregatesFilter<"Account"> | string | null
   accessTokenExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Account"> | Date | string | null
+  refreshTokenExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Account"> | Date | string | null
   idToken?: Prisma.StringNullableWithAggregatesFilter<"Account"> | string | null
   scope?: Prisma.StringNullableWithAggregatesFilter<"Account"> | string | null
   password?: Prisma.StringNullableWithAggregatesFilter<"Account"> | string | null
@@ -320,6 +332,7 @@ export type AccountCreateInput = {
   refreshToken?: string | null
   accessToken?: string | null
   accessTokenExpiresAt?: Date | string | null
+  refreshTokenExpiresAt?: Date | string | null
   idToken?: string | null
   scope?: string | null
   password?: string | null
@@ -336,6 +349,7 @@ export type AccountUncheckedCreateInput = {
   refreshToken?: string | null
   accessToken?: string | null
   accessTokenExpiresAt?: Date | string | null
+  refreshTokenExpiresAt?: Date | string | null
   idToken?: string | null
   scope?: string | null
   password?: string | null
@@ -350,6 +364,7 @@ export type AccountUpdateInput = {
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accessToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accessTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -366,6 +381,7 @@ export type AccountUncheckedUpdateInput = {
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accessToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accessTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -381,6 +397,7 @@ export type AccountCreateManyInput = {
   refreshToken?: string | null
   accessToken?: string | null
   accessTokenExpiresAt?: Date | string | null
+  refreshTokenExpiresAt?: Date | string | null
   idToken?: string | null
   scope?: string | null
   password?: string | null
@@ -395,6 +412,7 @@ export type AccountUpdateManyMutationInput = {
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accessToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accessTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -410,6 +428,7 @@ export type AccountUncheckedUpdateManyInput = {
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accessToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accessTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -430,6 +449,7 @@ export type AccountCountOrderByAggregateInput = {
   refreshToken?: Prisma.SortOrder
   accessToken?: Prisma.SortOrder
   accessTokenExpiresAt?: Prisma.SortOrder
+  refreshTokenExpiresAt?: Prisma.SortOrder
   idToken?: Prisma.SortOrder
   scope?: Prisma.SortOrder
   password?: Prisma.SortOrder
@@ -445,6 +465,7 @@ export type AccountMaxOrderByAggregateInput = {
   refreshToken?: Prisma.SortOrder
   accessToken?: Prisma.SortOrder
   accessTokenExpiresAt?: Prisma.SortOrder
+  refreshTokenExpiresAt?: Prisma.SortOrder
   idToken?: Prisma.SortOrder
   scope?: Prisma.SortOrder
   password?: Prisma.SortOrder
@@ -460,6 +481,7 @@ export type AccountMinOrderByAggregateInput = {
   refreshToken?: Prisma.SortOrder
   accessToken?: Prisma.SortOrder
   accessTokenExpiresAt?: Prisma.SortOrder
+  refreshTokenExpiresAt?: Prisma.SortOrder
   idToken?: Prisma.SortOrder
   scope?: Prisma.SortOrder
   password?: Prisma.SortOrder
@@ -530,6 +552,7 @@ export type AccountCreateWithoutUserInput = {
   refreshToken?: string | null
   accessToken?: string | null
   accessTokenExpiresAt?: Date | string | null
+  refreshTokenExpiresAt?: Date | string | null
   idToken?: string | null
   scope?: string | null
   password?: string | null
@@ -544,6 +567,7 @@ export type AccountUncheckedCreateWithoutUserInput = {
   refreshToken?: string | null
   accessToken?: string | null
   accessTokenExpiresAt?: Date | string | null
+  refreshTokenExpiresAt?: Date | string | null
   idToken?: string | null
   scope?: string | null
   password?: string | null
@@ -588,6 +612,7 @@ export type AccountScalarWhereInput = {
   refreshToken?: Prisma.StringNullableFilter<"Account"> | string | null
   accessToken?: Prisma.StringNullableFilter<"Account"> | string | null
   accessTokenExpiresAt?: Prisma.DateTimeNullableFilter<"Account"> | Date | string | null
+  refreshTokenExpiresAt?: Prisma.DateTimeNullableFilter<"Account"> | Date | string | null
   idToken?: Prisma.StringNullableFilter<"Account"> | string | null
   scope?: Prisma.StringNullableFilter<"Account"> | string | null
   password?: Prisma.StringNullableFilter<"Account"> | string | null
@@ -602,6 +627,7 @@ export type AccountCreateManyUserInput = {
   refreshToken?: string | null
   accessToken?: string | null
   accessTokenExpiresAt?: Date | string | null
+  refreshTokenExpiresAt?: Date | string | null
   idToken?: string | null
   scope?: string | null
   password?: string | null
@@ -616,6 +642,7 @@ export type AccountUpdateWithoutUserInput = {
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accessToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accessTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -630,6 +657,7 @@ export type AccountUncheckedUpdateWithoutUserInput = {
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accessToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accessTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -644,6 +672,7 @@ export type AccountUncheckedUpdateManyWithoutUserInput = {
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accessToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accessTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   idToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -661,6 +690,7 @@ export type AccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   refreshToken?: boolean
   accessToken?: boolean
   accessTokenExpiresAt?: boolean
+  refreshTokenExpiresAt?: boolean
   idToken?: boolean
   scope?: boolean
   password?: boolean
@@ -677,6 +707,7 @@ export type AccountSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   refreshToken?: boolean
   accessToken?: boolean
   accessTokenExpiresAt?: boolean
+  refreshTokenExpiresAt?: boolean
   idToken?: boolean
   scope?: boolean
   password?: boolean
@@ -693,6 +724,7 @@ export type AccountSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   refreshToken?: boolean
   accessToken?: boolean
   accessTokenExpiresAt?: boolean
+  refreshTokenExpiresAt?: boolean
   idToken?: boolean
   scope?: boolean
   password?: boolean
@@ -709,6 +741,7 @@ export type AccountSelectScalar = {
   refreshToken?: boolean
   accessToken?: boolean
   accessTokenExpiresAt?: boolean
+  refreshTokenExpiresAt?: boolean
   idToken?: boolean
   scope?: boolean
   password?: boolean
@@ -716,7 +749,7 @@ export type AccountSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "accountId" | "providerId" | "refreshToken" | "accessToken" | "accessTokenExpiresAt" | "idToken" | "scope" | "password" | "createdAt" | "updatedAt", ExtArgs["result"]["account"]>
+export type AccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "accountId" | "providerId" | "refreshToken" | "accessToken" | "accessTokenExpiresAt" | "refreshTokenExpiresAt" | "idToken" | "scope" | "password" | "createdAt" | "updatedAt", ExtArgs["result"]["account"]>
 export type AccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -740,6 +773,7 @@ export type $AccountPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     refreshToken: string | null
     accessToken: string | null
     accessTokenExpiresAt: Date | null
+    refreshTokenExpiresAt: Date | null
     idToken: string | null
     scope: string | null
     password: string | null
@@ -1176,6 +1210,7 @@ export interface AccountFieldRefs {
   readonly refreshToken: Prisma.FieldRef<"Account", 'String'>
   readonly accessToken: Prisma.FieldRef<"Account", 'String'>
   readonly accessTokenExpiresAt: Prisma.FieldRef<"Account", 'DateTime'>
+  readonly refreshTokenExpiresAt: Prisma.FieldRef<"Account", 'DateTime'>
   readonly idToken: Prisma.FieldRef<"Account", 'String'>
   readonly scope: Prisma.FieldRef<"Account", 'String'>
   readonly password: Prisma.FieldRef<"Account", 'String'>
