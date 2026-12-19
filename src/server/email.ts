@@ -25,7 +25,7 @@ export async function sendEmail(options: EmailOptions): Promise<void> {
 		to: options.to
 	});
 
-	const failed = result.rejected.concat(result.pending).filter(Boolean);
+	const failed = [...(result.rejected ?? []), ...(result.pending ?? [])].filter(Boolean);
 	if (failed.length) {
 		throw new Error(`Email(s) (${failed.join(', ')}) could not be sent`);
 	}

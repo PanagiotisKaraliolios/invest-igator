@@ -116,6 +116,7 @@ export const AccountScalarFieldEnum = {
   refreshToken: 'refreshToken',
   accessToken: 'accessToken',
   accessTokenExpiresAt: 'accessTokenExpiresAt',
+  refreshTokenExpiresAt: 'refreshTokenExpiresAt',
   idToken: 'idToken',
   scope: 'scope',
   password: 'password',
@@ -181,7 +182,10 @@ export const TwoFactorScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   secret: 'secret',
-  backupCodes: 'backupCodes'
+  backupCodes: 'backupCodes',
+  verified: 'verified',
+  failedVerificationCount: 'failedVerificationCount',
+  lockedUntil: 'lockedUntil'
 } as const
 
 export type TwoFactorScalarFieldEnum = (typeof TwoFactorScalarFieldEnum)[keyof typeof TwoFactorScalarFieldEnum]

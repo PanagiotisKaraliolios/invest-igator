@@ -35,6 +35,7 @@ export function DisabledTwoFactorSection({ onRefetch, onSetupStarted }: Disabled
 		setIsEnabling(true);
 		try {
 			const { data, error } = await authClient.twoFactor.enable({
+				method: 'totp',
 				password: values.password
 			});
 
@@ -44,7 +45,7 @@ export function DisabledTwoFactorSection({ onRefetch, onSetupStarted }: Disabled
 				return;
 			}
 
-			if (data) {
+			if (data?.method === 'totp') {
 				// Extract secret from totpURI (format: otpauth://totp/...?secret=XXX&...)
 				let secret = '';
 				try {

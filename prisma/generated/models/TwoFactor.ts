@@ -20,8 +20,18 @@ export type TwoFactorModel = runtime.Types.Result.DefaultSelection<Prisma.$TwoFa
 
 export type AggregateTwoFactor = {
   _count: TwoFactorCountAggregateOutputType | null
+  _avg: TwoFactorAvgAggregateOutputType | null
+  _sum: TwoFactorSumAggregateOutputType | null
   _min: TwoFactorMinAggregateOutputType | null
   _max: TwoFactorMaxAggregateOutputType | null
+}
+
+export type TwoFactorAvgAggregateOutputType = {
+  failedVerificationCount: number | null
+}
+
+export type TwoFactorSumAggregateOutputType = {
+  failedVerificationCount: number | null
 }
 
 export type TwoFactorMinAggregateOutputType = {
@@ -29,6 +39,9 @@ export type TwoFactorMinAggregateOutputType = {
   userId: string | null
   secret: string | null
   backupCodes: string | null
+  verified: boolean | null
+  failedVerificationCount: number | null
+  lockedUntil: Date | null
 }
 
 export type TwoFactorMaxAggregateOutputType = {
@@ -36,6 +49,9 @@ export type TwoFactorMaxAggregateOutputType = {
   userId: string | null
   secret: string | null
   backupCodes: string | null
+  verified: boolean | null
+  failedVerificationCount: number | null
+  lockedUntil: Date | null
 }
 
 export type TwoFactorCountAggregateOutputType = {
@@ -43,15 +59,29 @@ export type TwoFactorCountAggregateOutputType = {
   userId: number
   secret: number
   backupCodes: number
+  verified: number
+  failedVerificationCount: number
+  lockedUntil: number
   _all: number
 }
 
+
+export type TwoFactorAvgAggregateInputType = {
+  failedVerificationCount?: true
+}
+
+export type TwoFactorSumAggregateInputType = {
+  failedVerificationCount?: true
+}
 
 export type TwoFactorMinAggregateInputType = {
   id?: true
   userId?: true
   secret?: true
   backupCodes?: true
+  verified?: true
+  failedVerificationCount?: true
+  lockedUntil?: true
 }
 
 export type TwoFactorMaxAggregateInputType = {
@@ -59,6 +89,9 @@ export type TwoFactorMaxAggregateInputType = {
   userId?: true
   secret?: true
   backupCodes?: true
+  verified?: true
+  failedVerificationCount?: true
+  lockedUntil?: true
 }
 
 export type TwoFactorCountAggregateInputType = {
@@ -66,6 +99,9 @@ export type TwoFactorCountAggregateInputType = {
   userId?: true
   secret?: true
   backupCodes?: true
+  verified?: true
+  failedVerificationCount?: true
+  lockedUntil?: true
   _all?: true
 }
 
@@ -107,6 +143,18 @@ export type TwoFactorAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inte
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: TwoFactorAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: TwoFactorSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: TwoFactorMinAggregateInputType
@@ -137,6 +185,8 @@ export type TwoFactorGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   _count?: TwoFactorCountAggregateInputType | true
+  _avg?: TwoFactorAvgAggregateInputType
+  _sum?: TwoFactorSumAggregateInputType
   _min?: TwoFactorMinAggregateInputType
   _max?: TwoFactorMaxAggregateInputType
 }
@@ -146,7 +196,12 @@ export type TwoFactorGroupByOutputType = {
   userId: string
   secret: string
   backupCodes: string
+  verified: boolean
+  failedVerificationCount: number
+  lockedUntil: Date | null
   _count: TwoFactorCountAggregateOutputType | null
+  _avg: TwoFactorAvgAggregateOutputType | null
+  _sum: TwoFactorSumAggregateOutputType | null
   _min: TwoFactorMinAggregateOutputType | null
   _max: TwoFactorMaxAggregateOutputType | null
 }
@@ -174,6 +229,9 @@ export type TwoFactorWhereInput = {
   userId?: Prisma.StringFilter<"TwoFactor"> | string
   secret?: Prisma.StringFilter<"TwoFactor"> | string
   backupCodes?: Prisma.StringFilter<"TwoFactor"> | string
+  verified?: Prisma.BoolFilter<"TwoFactor"> | boolean
+  failedVerificationCount?: Prisma.IntFilter<"TwoFactor"> | number
+  lockedUntil?: Prisma.DateTimeNullableFilter<"TwoFactor"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
@@ -182,6 +240,9 @@ export type TwoFactorOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   secret?: Prisma.SortOrder
   backupCodes?: Prisma.SortOrder
+  verified?: Prisma.SortOrder
+  failedVerificationCount?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -193,6 +254,9 @@ export type TwoFactorWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.TwoFactorWhereInput | Prisma.TwoFactorWhereInput[]
   secret?: Prisma.StringFilter<"TwoFactor"> | string
   backupCodes?: Prisma.StringFilter<"TwoFactor"> | string
+  verified?: Prisma.BoolFilter<"TwoFactor"> | boolean
+  failedVerificationCount?: Prisma.IntFilter<"TwoFactor"> | number
+  lockedUntil?: Prisma.DateTimeNullableFilter<"TwoFactor"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "userId">
 
@@ -201,9 +265,14 @@ export type TwoFactorOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   secret?: Prisma.SortOrder
   backupCodes?: Prisma.SortOrder
+  verified?: Prisma.SortOrder
+  failedVerificationCount?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.TwoFactorCountOrderByAggregateInput
+  _avg?: Prisma.TwoFactorAvgOrderByAggregateInput
   _max?: Prisma.TwoFactorMaxOrderByAggregateInput
   _min?: Prisma.TwoFactorMinOrderByAggregateInput
+  _sum?: Prisma.TwoFactorSumOrderByAggregateInput
 }
 
 export type TwoFactorScalarWhereWithAggregatesInput = {
@@ -214,12 +283,18 @@ export type TwoFactorScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"TwoFactor"> | string
   secret?: Prisma.StringWithAggregatesFilter<"TwoFactor"> | string
   backupCodes?: Prisma.StringWithAggregatesFilter<"TwoFactor"> | string
+  verified?: Prisma.BoolWithAggregatesFilter<"TwoFactor"> | boolean
+  failedVerificationCount?: Prisma.IntWithAggregatesFilter<"TwoFactor"> | number
+  lockedUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"TwoFactor"> | Date | string | null
 }
 
 export type TwoFactorCreateInput = {
   id?: string
   secret: string
   backupCodes: string
+  verified?: boolean
+  failedVerificationCount?: number
+  lockedUntil?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutTwoFactorInput
 }
 
@@ -228,12 +303,18 @@ export type TwoFactorUncheckedCreateInput = {
   userId: string
   secret: string
   backupCodes: string
+  verified?: boolean
+  failedVerificationCount?: number
+  lockedUntil?: Date | string | null
 }
 
 export type TwoFactorUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   secret?: Prisma.StringFieldUpdateOperationsInput | string
   backupCodes?: Prisma.StringFieldUpdateOperationsInput | string
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  failedVerificationCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutTwoFactorNestedInput
 }
 
@@ -242,6 +323,9 @@ export type TwoFactorUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   secret?: Prisma.StringFieldUpdateOperationsInput | string
   backupCodes?: Prisma.StringFieldUpdateOperationsInput | string
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  failedVerificationCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type TwoFactorCreateManyInput = {
@@ -249,12 +333,18 @@ export type TwoFactorCreateManyInput = {
   userId: string
   secret: string
   backupCodes: string
+  verified?: boolean
+  failedVerificationCount?: number
+  lockedUntil?: Date | string | null
 }
 
 export type TwoFactorUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   secret?: Prisma.StringFieldUpdateOperationsInput | string
   backupCodes?: Prisma.StringFieldUpdateOperationsInput | string
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  failedVerificationCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type TwoFactorUncheckedUpdateManyInput = {
@@ -262,6 +352,9 @@ export type TwoFactorUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   secret?: Prisma.StringFieldUpdateOperationsInput | string
   backupCodes?: Prisma.StringFieldUpdateOperationsInput | string
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  failedVerificationCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type TwoFactorListRelationFilter = {
@@ -279,6 +372,13 @@ export type TwoFactorCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   secret?: Prisma.SortOrder
   backupCodes?: Prisma.SortOrder
+  verified?: Prisma.SortOrder
+  failedVerificationCount?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrder
+}
+
+export type TwoFactorAvgOrderByAggregateInput = {
+  failedVerificationCount?: Prisma.SortOrder
 }
 
 export type TwoFactorMaxOrderByAggregateInput = {
@@ -286,6 +386,9 @@ export type TwoFactorMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   secret?: Prisma.SortOrder
   backupCodes?: Prisma.SortOrder
+  verified?: Prisma.SortOrder
+  failedVerificationCount?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrder
 }
 
 export type TwoFactorMinOrderByAggregateInput = {
@@ -293,6 +396,13 @@ export type TwoFactorMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   secret?: Prisma.SortOrder
   backupCodes?: Prisma.SortOrder
+  verified?: Prisma.SortOrder
+  failedVerificationCount?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrder
+}
+
+export type TwoFactorSumOrderByAggregateInput = {
+  failedVerificationCount?: Prisma.SortOrder
 }
 
 export type TwoFactorCreateNestedManyWithoutUserInput = {
@@ -337,16 +447,30 @@ export type TwoFactorUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.TwoFactorScalarWhereInput | Prisma.TwoFactorScalarWhereInput[]
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type TwoFactorCreateWithoutUserInput = {
   id?: string
   secret: string
   backupCodes: string
+  verified?: boolean
+  failedVerificationCount?: number
+  lockedUntil?: Date | string | null
 }
 
 export type TwoFactorUncheckedCreateWithoutUserInput = {
   id?: string
   secret: string
   backupCodes: string
+  verified?: boolean
+  failedVerificationCount?: number
+  lockedUntil?: Date | string | null
 }
 
 export type TwoFactorCreateOrConnectWithoutUserInput = {
@@ -383,30 +507,45 @@ export type TwoFactorScalarWhereInput = {
   userId?: Prisma.StringFilter<"TwoFactor"> | string
   secret?: Prisma.StringFilter<"TwoFactor"> | string
   backupCodes?: Prisma.StringFilter<"TwoFactor"> | string
+  verified?: Prisma.BoolFilter<"TwoFactor"> | boolean
+  failedVerificationCount?: Prisma.IntFilter<"TwoFactor"> | number
+  lockedUntil?: Prisma.DateTimeNullableFilter<"TwoFactor"> | Date | string | null
 }
 
 export type TwoFactorCreateManyUserInput = {
   id?: string
   secret: string
   backupCodes: string
+  verified?: boolean
+  failedVerificationCount?: number
+  lockedUntil?: Date | string | null
 }
 
 export type TwoFactorUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   secret?: Prisma.StringFieldUpdateOperationsInput | string
   backupCodes?: Prisma.StringFieldUpdateOperationsInput | string
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  failedVerificationCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type TwoFactorUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   secret?: Prisma.StringFieldUpdateOperationsInput | string
   backupCodes?: Prisma.StringFieldUpdateOperationsInput | string
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  failedVerificationCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type TwoFactorUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   secret?: Prisma.StringFieldUpdateOperationsInput | string
   backupCodes?: Prisma.StringFieldUpdateOperationsInput | string
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  failedVerificationCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -416,6 +555,9 @@ export type TwoFactorSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   userId?: boolean
   secret?: boolean
   backupCodes?: boolean
+  verified?: boolean
+  failedVerificationCount?: boolean
+  lockedUntil?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["twoFactor"]>
 
@@ -424,6 +566,9 @@ export type TwoFactorSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   userId?: boolean
   secret?: boolean
   backupCodes?: boolean
+  verified?: boolean
+  failedVerificationCount?: boolean
+  lockedUntil?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["twoFactor"]>
 
@@ -432,6 +577,9 @@ export type TwoFactorSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   userId?: boolean
   secret?: boolean
   backupCodes?: boolean
+  verified?: boolean
+  failedVerificationCount?: boolean
+  lockedUntil?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["twoFactor"]>
 
@@ -440,9 +588,12 @@ export type TwoFactorSelectScalar = {
   userId?: boolean
   secret?: boolean
   backupCodes?: boolean
+  verified?: boolean
+  failedVerificationCount?: boolean
+  lockedUntil?: boolean
 }
 
-export type TwoFactorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "secret" | "backupCodes", ExtArgs["result"]["twoFactor"]>
+export type TwoFactorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "secret" | "backupCodes" | "verified" | "failedVerificationCount" | "lockedUntil", ExtArgs["result"]["twoFactor"]>
 export type TwoFactorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -463,6 +614,9 @@ export type $TwoFactorPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     userId: string
     secret: string
     backupCodes: string
+    verified: boolean
+    failedVerificationCount: number
+    lockedUntil: Date | null
   }, ExtArgs["result"]["twoFactor"]>
   composites: {}
 }
@@ -891,6 +1045,9 @@ export interface TwoFactorFieldRefs {
   readonly userId: Prisma.FieldRef<"TwoFactor", 'String'>
   readonly secret: Prisma.FieldRef<"TwoFactor", 'String'>
   readonly backupCodes: Prisma.FieldRef<"TwoFactor", 'String'>
+  readonly verified: Prisma.FieldRef<"TwoFactor", 'Boolean'>
+  readonly failedVerificationCount: Prisma.FieldRef<"TwoFactor", 'Int'>
+  readonly lockedUntil: Prisma.FieldRef<"TwoFactor", 'DateTime'>
 }
     
 
